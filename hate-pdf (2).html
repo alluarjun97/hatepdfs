@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hate PDF — The paperwork ends here</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Anton&family=Courier+Prime:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EAE1C8;
+    --paper-2:#E1D5B2;
+    --card:#D7C393;
+    --card-dark:#C7AF77;
+    --ink:#201B14;
+    --ink-soft:#54493A;
+    --ink-faint:#8A7D68;
+    --stamp-red:#A6291D;
+    --stamp-red-dark:#7B1E15;
+    --hazard:#DDA531;
+    --line:rgba(32,27,20,.2);
+    --line-soft:rgba(32,27,20,.1);
+    --shadow:rgba(32,27,20,.35);
+    --ok-green:#3B5E3A;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse at 20% -10%, rgba(255,255,255,.35), transparent 45%),
+      radial-gradient(ellipse at 100% 110%, rgba(0,0,0,.06), transparent 50%),
+      repeating-linear-gradient(0deg, rgba(32,27,20,.025) 0px, rgba(32,27,20,.025) 1px, transparent 1px, transparent 3px),
+      var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  ::selection{background:var(--stamp-red);color:var(--paper);}
+  :focus-visible{outline:2px solid var(--stamp-red);outline-offset:3px;}
+  h1,h2,h3{margin:0;}
+  p{margin:0;}
+  button{font-family:inherit;}
+  .mono{font-family:'Courier Prime',monospace;}
+  .stampfont{font-family:'Anton',sans-serif; letter-spacing:.04em;}
+  .typewriter{font-family:'Special Elite',cursive;}
+
+  /* ---------- header ---------- */
+  .site-header{
+    padding:56px 24px 40px;
+    text-align:center;
+    position:relative;
+  }
+  .site-header::after{
+    content:"";
+    display:block;
+    width:min(720px,86%);
+    height:1px;
+    margin:32px auto 0;
+    background:repeating-linear-gradient(90deg, var(--ink-faint) 0 6px, transparent 6px 12px);
+    opacity:.5;
+  }
+  .logo-stamp{
+    display:inline-block;
+    font-family:'Anton',sans-serif;
+    font-size:clamp(40px,8vw,72px);
+    letter-spacing:.02em;
+    color:var(--ink);
+    transform:rotate(-1.2deg);
+    line-height:.9;
+  }
+  .logo-stamp .hate{
+    color:var(--stamp-red);
+    -webkit-text-stroke:0;
+  }
+  .logo-stamp .pdf{
+    display:inline-block;
+    background:var(--ink);
+    color:var(--paper);
+    padding:2px 10px 6px;
+    margin-left:6px;
+    transform:rotate(1deg);
+  }
+  .case-no{
+    display:block;
+    margin-top:14px;
+    font-family:'Courier Prime',monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    color:var(--ink-faint);
+    text-transform:uppercase;
+  }
+  .tagline{
+    max-width:520px;
+    margin:16px auto 0;
+    font-family:'Special Elite',cursive;
+    font-size:17px;
+    color:var(--ink-soft);
+    line-height:1.5;
+  }
+
+  /* ---------- landing / cabinet ---------- */
+  .cabinet{
+    max-width:1080px;
+    margin:0 auto;
+    padding:8px 24px 12px;
+  }
+  .cabinet-label{
+    font-family:'Courier Prime',monospace;
+    font-size:12px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin-bottom:18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .cabinet-label::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+  .tool-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+    gap:22px;
+  }
+  .tool-card{
+    position:relative;
+    background:linear-gradient(180deg,var(--card),var(--card-dark));
+    border:1px solid var(--line);
+    border-radius:3px;
+    padding:22px 20px 20px;
+    cursor:pointer;
+    text-align:left;
+    box-shadow:0 1px 0 rgba(255,255,255,.4) inset, 0 8px 16px -10px var(--shadow);
+    transition:transform .18s ease, box-shadow .18s ease;
+    transform:rotate(var(--tilt,0deg));
+  }
+  .tool-card:hover, .tool-card:focus-visible{
+    transform:rotate(0deg) translateY(-4px);
+    box-shadow:0 1px 0 rgba(255,255,255,.4) inset, 0 16px 26px -14px var(--shadow);
+  }
+  .tool-card:nth-child(3n+1){--tilt:-1deg;}
+  .tool-card:nth-child(3n+2){--tilt:0.6deg;}
+  .tool-card:nth-child(3n){--tilt:-0.3deg;}
+  .tool-card .tab{
+    position:absolute;
+    top:-11px; left:18px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-bottom:none;
+    padding:3px 10px;
+    font-family:'Courier Prime',monospace;
+    font-size:10px;
+    letter-spacing:.12em;
+    color:var(--ink-soft);
+    border-radius:3px 3px 0 0;
+  }
+  .tool-card .icon{
+    width:38px;height:38px;
+    color:var(--ink);
+    margin-bottom:14px;
+  }
+  .tool-card h3{
+    font-family:'Special Elite',cursive;
+    font-size:17px;
+    margin-bottom:6px;
+  }
+  .tool-card p{
+    font-size:13px;
+    color:var(--ink-soft);
+    line-height:1.45;
+  }
+
+  .trust-strip{
+    max-width:720px;
+    margin:56px auto 40px;
+    text-align:center;
+    padding:0 24px;
+  }
+  .trust-strip p{
+    font-family:'Courier Prime',monospace;
+    font-size:12px;
+    color:var(--ink-faint);
+    line-height:1.7;
+  }
+
+  footer.site-footer{
+    text-align:center;
+    padding:20px 24px 50px;
+    font-family:'Courier Prime',monospace;
+    font-size:11px;
+    color:var(--ink-faint);
+    letter-spacing:.06em;
+  }
+
+  /* ---------- workspace ---------- */
+  #workspace{
+    max-width:960px;
+    margin:0 auto;
+    padding:36px 24px 80px;
+  }
+  .back-btn{
+    background:none;
+    border:none;
+    color:var(--ink-soft);
+    font-family:'Courier Prime',monospace;
+    font-size:13px;
+    cursor:pointer;
+    padding:6px 0;
+    margin-bottom:22px;
+  }
+  .back-btn:hover{color:var(--stamp-red);}
+  .tool-head{margin-bottom:26px;}
+  .tool-head .eyebrow{
+    font-family:'Courier Prime',monospace;
+    font-size:11px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--stamp-red);
+    display:block;
+    margin-bottom:8px;
+  }
+  .tool-head h2{
+    font-family:'Anton',sans-serif;
+    font-size:clamp(28px,5vw,40px);
+    letter-spacing:.01em;
+  }
+  .tool-head p{
+    margin-top:8px;
+    color:var(--ink-soft);
+    font-family:'Special Elite',cursive;
+    font-size:15px;
+    max-width:560px;
+    line-height:1.5;
+  }
+
+  .dropzone{
+    border:2px dashed var(--ink-faint);
+    border-radius:4px;
+    background:rgba(255,255,255,.25);
+    padding:44px 20px;
+    text-align:center;
+    cursor:pointer;
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .dropzone.dragover{
+    background:rgba(166,41,29,.08);
+    border-color:var(--stamp-red);
+  }
+  .dropzone svg{width:34px;height:34px;color:var(--ink-faint);margin-bottom:10px;}
+  .dropzone strong{display:block;font-family:'Special Elite',cursive;font-size:16px;margin-bottom:4px;}
+  .dropzone small{display:block;color:var(--ink-faint);font-size:12px;font-family:'Courier Prime',monospace;}
+
+  .panel{
+    background:rgba(255,255,255,.28);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:22px;
+    margin-top:20px;
+  }
+  .file-chip{
+    display:flex;align-items:center;gap:8px;
+    font-family:'Courier Prime',monospace;
+    font-size:12px;
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    padding:6px 10px;border-radius:3px;
+    margin:4px 6px 4px 0;
+  }
+  .file-chip button{background:none;border:none;color:var(--stamp-red);cursor:pointer;font-weight:700;}
+
+  .thumb-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(120px,1fr));
+    gap:14px;
+    margin-top:18px;
+  }
+  .thumb-card{
+    position:relative;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:3px;
+    padding:6px;
+    box-shadow:0 4px 8px -6px var(--shadow);
+    transition:opacity .15s ease;
+  }
+  .thumb-card img,.thumb-card canvas{
+    width:100%;
+    display:block;
+    border:1px solid var(--line-soft);
+  }
+  .thumb-card .thumb-label{
+    font-family:'Courier Prime',monospace;
+    font-size:10px;
+    color:var(--ink-faint);
+    text-align:center;
+    margin-top:5px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .thumb-actions{
+    display:flex;justify-content:center;gap:4px;margin-top:5px;
+  }
+  .thumb-actions button{
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-radius:2px;
+    width:22px;height:22px;
+    font-size:11px;
+    cursor:pointer;
+    color:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .thumb-actions button:hover{background:var(--stamp-red);color:#fff;border-color:var(--stamp-red);}
+  .thumb-card.deleted{opacity:.35;}
+  .thumb-card.deleted::after{
+    content:"REDACTED";
+    position:absolute;top:42%;left:50%;
+    transform:translate(-50%,-50%) rotate(-14deg);
+    color:var(--stamp-red);
+    border:2px solid var(--stamp-red);
+    font-family:'Anton',sans-serif;
+    font-size:11px;
+    padding:2px 6px;
+    letter-spacing:.06em;
+    background:rgba(255,255,255,.75);
+  }
+  .thumb-card .rot-wrap{overflow:hidden;}
+  .thumb-card .rot-inner{transition:transform .18s ease;}
+
+  .controls-bar{
+    display:flex;flex-wrap:wrap;gap:18px;
+    margin-top:18px;
+  }
+  .field{display:flex;flex-direction:column;gap:6px;min-width:150px;}
+  .field label{
+    font-family:'Courier Prime',monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .field input[type=text],
+  .field input[type=number],
+  .field select{
+    font-family:'Inter',sans-serif;
+    font-size:14px;
+    padding:8px 10px;
+    border:1px solid var(--line);
+    border-radius:3px;
+    background:#fff;
+    color:var(--ink);
+  }
+  .field input[type=range]{accent-color:var(--stamp-red);}
+  .field input[type=color]{width:52px;height:34px;border:1px solid var(--line);border-radius:3px;background:#fff;padding:2px;}
+  .seg{display:flex;border:1px solid var(--line);border-radius:3px;overflow:hidden;}
+  .seg button{
+    flex:1;padding:8px 10px;background:#fff;border:none;border-right:1px solid var(--line);
+    font-size:12px;cursor:pointer;color:var(--ink-soft);font-family:'Courier Prime',monospace;
+  }
+  .seg button:last-child{border-right:none;}
+  .seg button.active{background:var(--ink);color:var(--paper);}
+
+  .process-btn{
+    margin-top:26px;
+    background:var(--stamp-red);
+    color:#fff;
+    border:2px solid var(--stamp-red-dark);
+    padding:16px 30px;
+    font-family:'Anton',sans-serif;
+    font-size:18px;
+    letter-spacing:.05em;
+    border-radius:3px;
+    cursor:pointer;
+    box-shadow:0 6px 0 var(--stamp-red-dark);
+    transition:transform .08s ease, box-shadow .08s ease;
+  }
+  .process-btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--stamp-red-dark);}
+  .process-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:0 6px 0 var(--stamp-red-dark);transform:none;}
+  .process-btn small{display:block;font-family:'Courier Prime',monospace;font-size:10px;letter-spacing:.05em;margin-top:2px;opacity:.85;}
+
+  .hint{font-size:12px;color:var(--ink-faint);margin-top:8px;font-family:'Courier Prime',monospace;}
+  .error-msg{
+    margin-top:14px;color:var(--stamp-red-dark);font-family:'Courier Prime',monospace;font-size:12px;
+    background:rgba(166,41,29,.08);border:1px solid rgba(166,41,29,.3);padding:10px 12px;border-radius:3px;
+  }
+
+  .result-card{
+    margin-top:26px;
+    position:relative;
+    background:rgba(255,255,255,.4);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:26px;
+    overflow:hidden;
+  }
+  .result-card .rtitle{font-family:'Special Elite',cursive;font-size:15px;margin-bottom:4px;}
+  .result-card .rsub{font-family:'Courier Prime',monospace;font-size:12px;color:var(--ink-soft);}
+  .download-link{
+    display:inline-block;
+    margin-top:14px;
+    background:var(--ink);
+    color:var(--paper);
+    text-decoration:none;
+    padding:11px 20px;
+    border-radius:3px;
+    font-family:'Courier Prime',monospace;
+    font-size:13px;
+    letter-spacing:.04em;
+  }
+  .download-link:hover{background:var(--stamp-red);}
+
+  .stamp{
+    position:absolute;
+    top:14px; right:22px;
+    border:4px double var(--stamp-red);
+    color:var(--stamp-red);
+    font-family:'Anton',sans-serif;
+    font-size:22px;
+    letter-spacing:.04em;
+    padding:6px 16px;
+    transform:rotate(-11deg) scale(3);
+    opacity:0;
+    mix-blend-mode:multiply;
+    pointer-events:none;
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .stamp.go{
+      animation:stampdown .5s cubic-bezier(.2,1.4,.4,1) forwards;
+    }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .stamp.go{opacity:.9;transform:rotate(-11deg) scale(1);}
+  }
+  @keyframes stampdown{
+    0%{opacity:0;transform:rotate(-11deg) scale(3.4);}
+    55%{opacity:.95;transform:rotate(-11deg) scale(.9);}
+    75%{transform:rotate(-11deg) scale(1.08);}
+    100%{opacity:.92;transform:rotate(-11deg) scale(1);}
+  }
+
+  .spinner{
+    display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.5);
+    border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-3px;margin-right:8px;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  [hidden]{display:none !important;}
+
+  @media (max-width:640px){
+    .tool-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));}
+    .controls-bar{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo-stamp"><span class="hate">HATE</span><span class="pdf">PDF</span></div>
+  <span class="case-no mono">CASE FILE NO. 2026-08-16 — STATUS: OPEN</span>
+  <p class="tagline">Every PDF ever made is a crime against your afternoon. Bring it here. We'll sort it out.</p>
+</header>
+
+<main id="landing">
+  <div class="cabinet">
+    <div class="cabinet-label">The filing cabinet</div>
+    <div class="tool-grid" id="toolGrid"></div>
+  </div>
+  <div class="trust-strip">
+    <p>NOTICE: every file stays on your machine. Nothing is uploaded, stored, or read by anyone —<br>
+    this whole office runs inside your browser tab. We just enjoy the paperwork theatrics.</p>
+  </div>
+</main>
+
+<main id="workspace" hidden>
+  <button class="back-btn" id="backBtn">&larr; back to the filing cabinet</button>
+  <div class="tool-head">
+    <span class="eyebrow mono" id="toolEyebrow"></span>
+    <h2 id="toolTitle"></h2>
+    <p id="toolDesc"></p>
+  </div>
+  <div id="toolBody"></div>
+</main>
+
+<footer class="site-footer">HATE PDF — a small office with a large grudge. No files were harmed permanently, only temporarily inconvenienced.</footer>
+
+<!-- libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const { PDFDocument, degrees, rgb, StandardFonts } = PDFLib;
+
+/* ============================= ICONS ============================= */
+const ICONS = {
+  merge:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3v9a3 3 0 0 0 3 3h5"/><path d="M13 12l3 3-3 3"/><rect x="4" y="3" width="6" height="8" rx="1"/><rect x="14" y="15" width="6" height="6" rx="1"/></svg>`,
+  organize:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><path d="M15 15l4 4M19 15l-4 4"/></svg>`,
+  split:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><path d="M7.8 7.4L18 17M7.8 16.6L18 7"/></svg>`,
+  rotate:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12a8 8 0 1 1 2.6 5.9"/><path d="M4 17v-5h5"/></svg>`,
+  img2pdf:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="12" height="12" rx="1"/><path d="M3 13l3.2-3.2 2.4 2.4L12 9" /><circle cx="6.4" cy="7.4" r="1"/><path d="M17 8v8M13 12h8"/></svg>`,
+  pdf2img:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="5" width="12" height="15" rx="1"/><path d="M4 16l3-3 2.5 2.5L13 12"/><circle cx="16" cy="4" r="3.4" fill="none"/><path d="M14.8 4h2.4M16 2.8v2.4"/></svg>`,
+  watermark:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M7 15.5c1.5-4 2-7 1.2-9.3M12 15.5c1.5-4 2-7 1.2-9.3M17 15.5c1.5-4 2-7 1.2-9.3" stroke-linecap="round"/></svg>`,
+  pagenum:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 17h1.6M12.4 17h1.6" stroke-linecap="round"/><path d="M8.5 8.5h7M8.5 11.5h7" stroke-linecap="round"/></svg>`,
+  compress:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 3v5H4M15 3v5h5M9 21v-5H4M15 21v-5h5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  upload:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 16V4M7 9l5-5 5 5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>`
+};
+
+/* ============================= TOOL REGISTRY ============================= */
+const TOOLS = [
+  { id:"merge", exhibit:"EXHIBIT A", name:"Merge", verb:"Combine the evidence", desc:"Stack multiple PDFs into a single, unified confession.", icon:"merge" },
+  { id:"organize", exhibit:"EXHIBIT B", name:"Organize & Delete", verb:"Reorder the record", desc:"Reorder, rotate, or strike pages from the file entirely.", icon:"organize" },
+  { id:"split", exhibit:"EXHIBIT C", name:"Split", verb:"Break it apart", desc:"Cut one PDF into pieces by page range, ready for separate trials.", icon:"split" },
+  { id:"rotate", exhibit:"EXHIBIT D", name:"Rotate", verb:"Set it straight", desc:"Rotate every page in one or more files, all at once.", icon:"rotate" },
+  { id:"img2pdf", exhibit:"EXHIBIT E", name:"Images \u2192 PDF", verb:"Build a case", desc:"Bind a stack of photos or scans into one tidy PDF.", icon:"img2pdf" },
+  { id:"pdf2img", exhibit:"EXHIBIT F", name:"PDF \u2192 Images", verb:"Expose the pages", desc:"Export every page as a PNG or JPEG, zipped for pickup.", icon:"pdf2img" },
+  { id:"watermark", exhibit:"EXHIBIT G", name:"Watermark", verb:"Stamp it", desc:"Brand every page with a custom stamp of your choosing.", icon:"watermark" },
+  { id:"pagenum", exhibit:"EXHIBIT H", name:"Page Numbers", verb:"Number the offense", desc:"Add page numbers so nobody can claim they lost their place.", icon:"pagenum" },
+  { id:"compress", exhibit:"EXHIBIT I", name:"Compress", verb:"Shrink it down", desc:"Rasterize and re-pack the file to cut it down to size.", icon:"compress" },
+];
+
+const toolGrid = document.getElementById("toolGrid");
+TOOLS.forEach(t=>{
+  const card = document.createElement("button");
+  card.className = "tool-card";
+  card.innerHTML = `<span class="tab mono">${t.exhibit}</span>
+    <span class="icon">${ICONS[t.icon]}</span>
+    <h3>${t.name}</h3>
+    <p>${t.desc}</p>`;
+  card.addEventListener("click", ()=>openTool(t.id));
+  toolGrid.appendChild(card);
+});
+
+/* ============================= NAV ============================= */
+const landing = document.getElementById("landing");
+const workspace = document.getElementById("workspace");
+const toolBody = document.getElementById("toolBody");
+const toolTitle = document.getElementById("toolTitle");
+const toolDesc = document.getElementById("toolDesc");
+const toolEyebrow = document.getElementById("toolEyebrow");
+
+document.getElementById("backBtn").addEventListener("click", ()=> history.back());
+
+// establish a base history entry for the landing view so "back" from a tool has somewhere to land
+history.replaceState({ tool:null }, "", location.pathname + location.search);
+
+function openTool(id, fromHistory){
+  const t = TOOLS.find(x=>x.id===id);
+  if(!t) return closeTool(true);
+  toolEyebrow.textContent = t.exhibit + " — " + t.verb.toUpperCase();
+  toolTitle.textContent = t.name;
+  toolDesc.textContent = t.desc;
+  toolBody.innerHTML = "";
+  landing.hidden = true;
+  workspace.hidden = false;
+  window.scrollTo({top:0, behavior:"instant" in window ? "instant":"auto"});
+  RENDERERS[id](toolBody);
+  if(!fromHistory){
+    history.pushState({ tool:id }, "", "#" + id);
+  }
+}
+function closeTool(fromHistory){
+  workspace.hidden = true;
+  landing.hidden = false;
+  toolBody.innerHTML = "";
+  if(!fromHistory){
+    history.pushState({ tool:null }, "", location.pathname + location.search);
+  }
+}
+
+window.addEventListener("popstate", (e)=>{
+  const toolId = e.state && e.state.tool;
+  if(toolId){ openTool(toolId, true); }
+  else { closeTool(true); }
+});
+
+// support opening straight into a tool via #tool-id on load / reload
+if(location.hash){
+  const id = location.hash.slice(1);
+  if(TOOLS.some(t=>t.id===id)) openTool(id, true);
+}
+
+/* ============================= GENERIC HELPERS ============================= */
+function bytesToU8(bytes){ return bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes); }
+
+function downloadBlob(blob, filename){
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 4000);
+}
+
+function formatBytes(n){
+  if(n < 1024) return n + " B";
+  if(n < 1024*1024) return (n/1024).toFixed(1) + " KB";
+  return (n/(1024*1024)).toFixed(2) + " MB";
+}
+
+function readFileAsArrayBuffer(file){
+  return new Promise((res,rej)=>{
+    const r = new FileReader();
+    r.onload = ()=>res(r.result);
+    r.onerror = ()=>rej(new Error("Could not read " + file.name));
+    r.readAsArrayBuffer(file);
+  });
+}
+
+async function loadPdfJs(bytes){
+  const loadingTask = pdfjsLib.getDocument({ data: bytesToU8(bytes).slice() });
+  return await loadingTask.promise;
+}
+
+async function renderThumbDataUrl(pdfjsDoc, pageNum, scale){
+  const page = await pdfjsDoc.getPage(pageNum);
+  const viewport = page.getViewport({ scale });
+  const canvas = document.createElement("canvas");
+  canvas.width = viewport.width; canvas.height = viewport.height;
+  const ctx = canvas.getContext("2d");
+  await page.render({ canvasContext: ctx, viewport }).promise;
+  return canvas;
+}
+
+function dataURLToUint8Array(dataUrl){
+  const base64 = dataUrl.split(",")[1];
+  const bin = atob(base64);
+  const arr = new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) arr[i] = bin.charCodeAt(i);
+  return arr;
+}
+
+function canvasToBlob(canvas, type, quality){
+  return new Promise(res => canvas.toBlob(res, type, quality));
+}
+
+function makeDropzone(container, { multiple, accept, label, sub }){
+  const zone = document.createElement("div");
+  zone.className = "dropzone";
+  zone.innerHTML = `${ICONS.upload}<strong>${label}</strong><small class="mono">${sub}</small>`;
+  const input = document.createElement("input");
+  input.type = "file"; input.multiple = !!multiple; input.accept = accept || "";
+  input.style.display = "none";
+  zone.appendChild(input);
+  container.appendChild(zone);
+
+  let onFiles = ()=>{};
+  zone.addEventListener("click", ()=>input.click());
+  input.addEventListener("change", ()=>{ if(input.files.length) onFiles(Array.from(input.files)); input.value=""; });
+  ["dragenter","dragover"].forEach(evt=>zone.addEventListener(evt, e=>{ e.preventDefault(); zone.classList.add("dragover"); }));
+  ["dragleave","drop"].forEach(evt=>zone.addEventListener(evt, e=>{ e.preventDefault(); zone.classList.remove("dragover"); }));
+  zone.addEventListener("drop", e=>{
+    const files = Array.from(e.dataTransfer.files || []);
+    if(files.length) onFiles(files);
+  });
+  return { element: zone, onFilesAdded: fn => onFiles = fn };
+}
+
+function makeProcessButton(container, label, sublabel){
+  const btn = document.createElement("button");
+  btn.className = "process-btn";
+  btn.innerHTML = `${label}${sublabel ? `<small>${sublabel}</small>` : ""}`;
+  container.appendChild(btn);
+  return btn;
+}
+
+function setBtnLoading(btn, loadingText){
+  btn.dataset.originalHtml = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = `<span class="spinner"></span>${loadingText}`;
+}
+function resetBtn(btn){
+  btn.disabled = false;
+  if(btn.dataset.originalHtml) btn.innerHTML = btn.dataset.originalHtml;
+}
+
+function showError(container, msg){
+  clearError(container);
+  const e = document.createElement("div");
+  e.className = "error-msg";
+  e.textContent = msg;
+  e.dataset.errorBox = "1";
+  container.appendChild(e);
+}
+function clearError(container){
+  const existing = container.querySelector('[data-error-box="1"]');
+  if(existing) existing.remove();
+}
+
+function resultCard(container, { stampText, title, sub, filename, blob }){
+  const card = document.createElement("div");
+  card.className = "result-card";
+  card.innerHTML = `
+    <div class="stamp mono">${stampText}</div>
+    <div class="rtitle">${title}</div>
+    <div class="rsub mono">${sub}</div>
+  `;
+  const link = document.createElement("a");
+  link.className = "download-link";
+  link.textContent = "\u2913 Download " + filename;
+  const url = URL.createObjectURL(blob);
+  link.href = url; link.download = filename;
+  card.appendChild(link);
+  container.appendChild(card);
+  requestAnimationFrame(()=> card.querySelector(".stamp").classList.add("go"));
+  card.scrollIntoView({ behavior:"smooth", block:"nearest" });
+  return card;
+}
+
+/* parse a page-range string like "1-3,5,7-9" (1-based) into arrays of 0-based indices, grouped */
+function parseRanges(str, pageCount){
+  const groups = [];
+  const parts = str.split(",").map(s=>s.trim()).filter(Boolean);
+  for(const part of parts){
+    const m = part.match(/^(\d+)\s*-\s*(\d+)$/);
+    if(m){
+      let a = parseInt(m[1],10), b = parseInt(m[2],10);
+      if(a>b) [a,b]=[b,a];
+      a = Math.max(1,a); b = Math.min(pageCount,b);
+      if(a>pageCount || b<1) continue;
+      const idxs = []; for(let i=a;i<=b;i++) idxs.push(i-1);
+      groups.push(idxs);
+    } else if(/^\d+$/.test(part)){
+      const n = parseInt(part,10);
+      if(n>=1 && n<=pageCount) groups.push([n-1]);
+    }
+  }
+  return groups;
+}
+
+const PAGE_SIZES = { a4:[595.28,841.89], letter:[612,792] };
+
+/* ============================================================
+   TOOL: MERGE
+   ============================================================ */
+function renderMerge(root){
+  const dz = makeDropzone(root, { multiple:true, accept:"application/pdf", label:"Drop PDFs here, or click to browse", sub:"multiple files welcome — order is up to you" });
+  const panel = document.createElement("div"); panel.className="panel"; panel.hidden = true; root.appendChild(panel);
+  const grid = document.createElement("div"); grid.className="thumb-grid"; panel.appendChild(grid);
+  const hint = document.createElement("p"); hint.className="hint"; hint.textContent="Use the arrows to reorder pages, or the \u2715 to drop one entirely."; panel.appendChild(hint);
+  const errBox = document.createElement("div"); panel.appendChild(errBox);
+  const btn = makeProcessButton(panel, "MERGE & STAMP IT", "combines every remaining page into one PDF");
+  let resultZone = document.createElement("div"); panel.appendChild(resultZone);
+
+  const fileStore = new Map(); // fileId -> { name, bytes }
+  let items = []; // { fileId, pageIndex, dataUrl, key }
+  let fileCounter = 0;
+
+  dz.onFilesAdded(async files => {
+    for(const f of files){
+      if(!f.type.includes("pdf") && !f.name.toLowerCase().endsWith(".pdf")) continue;
+      const buf = await readFileAsArrayBuffer(f);
+      const fileId = "f" + (fileCounter++);
+      fileStore.set(fileId, { name: f.name, bytes: new Uint8Array(buf) });
+      try{
+        const pdfjsDoc = await loadPdfJs(buf);
+        for(let p=1;p<=pdfjsDoc.numPages;p++){
+          const canvas = await renderThumbDataUrl(pdfjsDoc, p, 0.35);
+          items.push({ fileId, pageIndex: p-1, dataUrl: canvas.toDataURL("image/png"), label: f.name + " · p." + p });
+        }
+      }catch(e){ showError(panel, "Couldn't read " + f.name + " — is it a valid PDF?"); }
+    }
+    panel.hidden = items.length===0;
+    renderGrid();
+  });
+
+  function renderGrid(){
+    grid.innerHTML = "";
+    items.forEach((it, i)=>{
+      const card = document.createElement("div"); card.className="thumb-card";
+      card.innerHTML = `<img src="${it.dataUrl}" alt="">
+        <div class="thumb-label">${it.label}</div>
+        <div class="thumb-actions">
+          <button data-act="left" ${i===0?"disabled":""} title="Move earlier">&larr;</button>
+          <button data-act="remove" title="Remove">&times;</button>
+          <button data-act="right" ${i===items.length-1?"disabled":""} title="Move later">&rarr;</button>
+        </div>`;
+      card.querySelector('[data-act="left"]').addEventListener("click", ()=>{ [items[i-1],items[i]]=[items[i],items[i-1]]; renderGrid(); });
+      card.querySelector('[data-act="right"]').addEventListener("click", ()=>{ [items[i+1],items[i]]=[items[i],items[i+1]]; renderGrid(); });
+      card.querySelector('[data-act="remove"]').addEventListener("click", ()=>{ items.splice(i,1); renderGrid(); });
+      grid.appendChild(card);
+    });
+  }
+
+  btn.addEventListener("click", async ()=>{
+    clearError(panel);
+    if(items.length===0) return;
+    setBtnLoading(btn, "MERGING\u2026");
+    try{
+      const out = await PDFDocument.create();
+      const docCache = new Map();
+      for(const it of items){
+        if(!docCache.has(it.fileId)){
+          docCache.set(it.fileId, await PDFDocument.load(fileStore.get(it.fileId).bytes));
+        }
+      }
+      // copy pages one-by-one, preserving the exact order shown in the grid
+      for(const it of items){
+        const src = docCache.get(it.fileId);
+        const [copied] = await out.copyPages(src, [it.pageIndex]);
+        out.addPage(copied);
+      }
+      const bytes = await out.save();
+      resultZone.innerHTML = "";
+      resultCard(resultZone, {
+        stampText:"MERGED", title:"The files have been combined.",
+        sub: items.length + " pages \u2192 hated-and-merged.pdf",
+        filename:"hated-and-merged.pdf", blob:new Blob([bytes],{type:"application/pdf"})
+      });
+    }catch(e){ console.error(e); showError(panel, "Something jammed in the merge. Try again."); }
+    resetBtn(btn);
+  });
+}
+
+/* ============================================================
+   TOOL: ORGANIZE / DELETE / ROTATE PAGES
+   ============================================================ */
+function renderOrganize(root){
+  const dz = makeDropzone(root, { multiple:false, accept:"application/pdf", label:"Drop one PDF here, or click to browse", sub:"reorder, rotate, or strike any page" });
+  const panel = document.createElement("div"); panel.className="panel"; panel.hidden = true; root.appendChild(panel);
+  const grid = document.createElement("div"); grid.className="thumb-grid"; panel.appendChild(grid);
+  const hint = document.createElement("p"); hint.className="hint"; hint.textContent="Rotate (\u21bb) or strike (\u2715) any page — struck pages are dropped when you export."; panel.appendChild(hint);
+  const errBox = document.createElement("div"); panel.appendChild(errBox);
+  const btn = makeProcessButton(panel, "APPLY & STAMP IT", "rebuilds the PDF with your changes");
+  const resultZone = document.createElement("div"); panel.appendChild(resultZone);
+
+  let srcBytes = null, srcName = "document.pdf";
+  let pages = []; // { originalIndex, rotationAdd, deleted, dataUrl }
+
+  dz.onFilesAdded(async files => {
+    const f = files[0];
+    if(!f) return;
+    clearError(root);
+    const buf = await readFileAsArrayBuffer(f);
+    srcBytes = new Uint8Array(buf); srcName = f.name;
+    try{
+      const pdfjsDoc = await loadPdfJs(buf);
+      pages = [];
+      for(let p=1;p<=pdfjsDoc.numPages;p++){
+        const canvas = await renderThumbDataUrl(pdfjsDoc, p, 0.35);
+        pages.push({ originalIndex: p-1, rotationAdd: 0, deleted:false, dataUrl: canvas.toDataURL("image/png"), num:p });
+      }
+      panel.hidden = false;
+      renderGrid();
+    }catch(e){ showError(root, "Couldn't read " + f.name + " — is it a valid PDF?"); }
+  });
+
+  function renderGrid(){
+    grid.innerHTML = "";
+    pages.forEach((pg,i)=>{
+      const card = document.createElement("div"); card.className="thumb-card" + (pg.deleted?" deleted":"");
+      card.innerHTML = `<div class="rot-wrap"><img class="rot-inner" style="transform:rotate(${pg.rotationAdd}deg)" src="${pg.dataUrl}" alt=""></div>
+        <div class="thumb-label">Page ${pg.num}</div>
+        <div class="thumb-actions">
+          <button data-act="left" ${i===0?"disabled":""} title="Move earlier">&larr;</button>
+          <button data-act="rotate" title="Rotate 90\u00b0">&#8635;</button>
+          <button data-act="del" title="${pg.deleted?"Restore":"Delete"}">${pg.deleted?"\u21a9":"\u2715"}</button>
+          <button data-act="right" ${i===pages.length-1?"disabled":""} title="Move later">&rarr;</button>
+        </div>`;
+      card.querySelector('[data-act="left"]').addEventListener("click", ()=>{ [pages[i-1],pages[i]]=[pages[i],pages[i-1]]; renderGrid(); });
+      card.querySelector('[data-act="right"]').addEventListener("click", ()=>{ [pages[i+1],pages[i]]=[pages[i],pages[i+1]]; renderGrid(); });
+      card.querySelector('[data-act="rotate"]').addEventListener("click", ()=>{ pg.rotationAdd = (pg.rotationAdd+90)%360; renderGrid(); });
+      card.querySelector('[data-act="del"]').addEventListener("click", ()=>{ pg.deleted = !pg.deleted; renderGrid(); });
+      grid.appendChild(card);
+    });
+  }
+
+  btn.addEventListener("click", async ()=>{
+    clearError(panel);
+    const kept = pages.filter(p=>!p.deleted);
+    if(!srcBytes || kept.length===0){ showError(panel,"Nothing left to export — every page is struck."); return; }
+    setBtnLoading(btn, "REBUILDING\u2026");
+    try{
+      const src = await PDFDocument.load(srcBytes);
+      const out = await PDFDocument.create();
+      for(const pg of kept){
+        const [copied] = await out.copyPages(src, [pg.originalIndex]);
+        if(pg.rotationAdd){
+          const current = copied.getRotation().angle || 0;
+          copied.setRotation(degrees((current + pg.rotationAdd) % 360));
+        }
+        out.addPage(copied);
+      }
+      const bytes = await out.save();
+      resultZone.innerHTML = "";
+      resultCard(resultZone, {
+        stampText:"ORGANIZED", title:"The record has been rebuilt.",
+        sub: kept.length + " of " + pages.length + " pages kept",
+        filename:"organized-" + srcName.replace(/\.pdf$/i,"") + ".pdf",
+        blob:new Blob([bytes],{type:"application/pdf"})
+      });
+    }catch(e){ console.error(e); showError(panel, "Something jammed while rebuilding. Try again."); }
+    resetBtn(btn);
+  });
+}
+
+/* ============================================================
+   TOOL: SPLIT
+   ============================================================ */
+function renderSplit(root){
+  const dz = makeDropzone(root, { multiple:false, accept:"application/pdf", label:"Drop one PDF here, or click to browse", sub:"we'll show the page count once it's in" });
+  const panel = document.createElement("div"); panel.className="panel"; panel.hidden = true; root.appendChild(panel);
+  const info = document.createElement("p"); info.className="hint"; panel.appendChild(info);
+
+  const controls = document.createElement("div"); controls.className="controls-bar"; panel.appendChild(controls);
+  const modeField = document.createElement("div"); modeField.className="field";
+  modeField.innerHTML = `<label>Method</label>`;
+  const seg = document.createElement("div"); seg.className="seg";
+  seg.innerHTML = `<button data-m="ranges" class="active">By range</button><button data-m="every">Every N pages</button>`;
+  modeField.appendChild(seg); controls.appendChild(modeField);
+
+  const rangeField = document.createElement("div"); rangeField.className="field";
+  rangeField.innerHTML = `<label>Page ranges</label><input type="text" id="rangesInput" placeholder="e.g. 1-3, 5, 7-9">`;
+  controls.appendChild(rangeField);
+
+  const everyField = document.createElement("div"); everyField.className="field"; everyField.hidden = true;
+  everyField.innerHTML = `<label>Pages per file</label><input type="number" id="everyInput" min="1" value="1">`;
+  controls.appendChild(everyField);
+
+  let mode = "ranges";
+  seg.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+    seg.querySelectorAll("button").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    mode = b.dataset.m;
+    rangeField.hidden = mode!=="ranges";
+    everyField.hidden = mode!=="every";
+  }));
+
+  const btn = makeProcessButton(panel, "SPLIT & STAMP IT", "produces one PDF per group, zipped together");
+  const resultZone = document.createElement("div"); panel.appendChild(resultZone);
+
+  let srcBytes = null, srcName="document.pdf", pageCount=0;
+
+  dz.onFilesAdded(async files=>{
+    const f = files[0]; if(!f) return;
+    clearError(root);
+    const buf = await readFileAsArrayBuffer(f);
+    srcBytes = new Uint8Array(buf); srcName = f.name;
+    try{
+      const doc = await PDFDocument.load(srcBytes);
+      pageCount = doc.getPageCount();
+      info.textContent = f.name + " — " + pageCount + " page" + (pageCount===1?"":"s") + " loaded.";
+      panel.hidden = false;
+    }catch(e){ showError(root, "Couldn't read " + f.name + " — is it a valid PDF?"); }
+  });
+
+  btn.addEventListener("click", async ()=>{
+    clearError(panel);
+    if(!srcBytes) return;
+    let groups = [];
+    if(mode==="ranges"){
+      const val = document.getElementById("rangesInput").value.trim();
+      if(!val){ showError(panel, "Enter at least one page range, like 1-3, 5."); return; }
+      groups = parseRanges(val, pageCount);
+      if(groups.length===0){ showError(panel, "Those ranges didn't match any pages in this file."); return; }
+    } else {
+      const n = Math.max(1, parseInt(document.getElementById("everyInput").value,10) || 1);
+      for(let i=0;i<pageCount;i+=n){
+        const g=[]; for(let j=i;j<Math.min(pageCount,i+n);j++) g.push(j);
+        groups.push(g);
+      }
+    }
+    setBtnLoading(btn, "SPLITTING\u2026");
+    try{
+      const src = await PDFDocument.load(srcBytes);
+      const outputs = [];
+      for(let gi=0; gi<groups.length; gi++){
+        const out = await PDFDocument.create();
+        const copied = await out.copyPages(src, groups[gi]);
+        copied.forEach(p=>out.addPage(p));
+        const bytes = await out.save();
+        outputs.push({ name: `part-${gi+1}.pdf`, bytes });
+      }
+      resultZone.innerHTML = "";
+      if(outputs.length===1){
+        resultCard(resultZone, {
+          stampText:"SPLIT", title:"One group, one file.",
+          sub: groups[0].length + " pages extracted",
+          filename:"split-" + srcName.replace(/\.pdf$/i,"") + ".pdf",
+          blob:new Blob([outputs[0].bytes],{type:"application/pdf"})
+        });
+      } else {
+        const zip = new JSZip();
+        outputs.forEach(o=>zip.file(o.name, o.bytes));
+        const blob = await zip.generateAsync({type:"blob"});
+        resultCard(resultZone, {
+          stampText:"SPLIT", title:"The file has been broken apart.",
+          sub: outputs.length + " files, zipped together",
+          filename:"split-" + srcName.replace(/\.pdf$/i,"") + ".zip", blob
+        });
+      }
+    }catch(e){ console.error(e); showError(panel, "Something jammed while splitting. Try again."); }
+    resetBtn(btn);
+  });
+}
+
+/* ============================================================
+   TOOL: ROTATE ALL
+   ============================================================ */
+function renderRotate(root){
+  const dz = makeDropzone(root, { multiple:true, accept:"application/pdf", label:"Drop PDFs here, or click to browse", sub:"one or many — every page gets rotated the same way" });
+  const panel = document.createElement("div"); panel.className="panel"; panel.hidden=true; root.appendChild(panel);
+  const chips = document.createElement("div"); panel.appendChild(chips);
+
+  const controls = document.createElement("div"); controls.className="controls-bar"; panel.appendChild(controls);
+  const field = document.createElement("div"); field.className="field";
+  field.innerHTML = `<label>Rotate by</label>`;
+  const seg = document.createElement("div"); seg.className="seg";
+  seg.innerHTML = `<button data-a="90" class="active">90\u00b0 CW</button><button data-a="180">180\u00b0</button><button data-a="270">90\u00b0 CCW</button>`;
+  field.appendChild(seg); controls.appendChild(field);
+  let angle = 90;
+  seg.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+    seg.querySelectorAll("button").forEach(x=>x.classList.remove("active")); b.classList.add("active");
+    angle = parseInt(b.dataset.a,10);
+  }));
+
+  const btn = makeProcessButton(panel, "ROTATE & STAMP IT", "applies the rotation to every page");
+  const resultZone = document.createElement("div"); panel.appendChild(resultZone);
+
+  let files = []; // { name, bytes }
+
+  dz.onFilesAdded(async fs=>{
+    for(const f of fs){
+      const buf = await readFileAsArrayBuffer(f);
+      files.push({ name:f.name, bytes:new Uint8Array(buf) });
+    }
+    renderChips(); panel.hidden = files.length===0;
+  });
+  function renderChips(){
+    chips.innerHTML="";
+    files.forEach((f,i)=>{
+      const c = document.createElement("span"); c.className="file-chip";
+      c.innerHTML = `<span>${f.name}</span><button data-i="${i}">&times;</button>`;
+      c.querySelector("button").addEventListener("click",()=>{ files.splice(i,1); renderChips(); panel.hidden=files.length===0; });
+      chips.appendChild(c);
+    });
+  }
+
+  btn.addEventListener("click", async ()=>{
+    clearError(panel);
+    if(files.length===0) return;
+    setBtnLoading(btn, "ROTATING\u2026");
+    try{
+      const outputs = [];
+      for(const f of files){
+        const doc = await PDFDocument.load(f.bytes);
+        doc.getPages().forEach(p=>{
+          const cur = p.getRotation().angle || 0;
+          p.setRotation(degrees((cur+angle)%360));
+        });
+        const bytes = await doc.save();
+        outputs.push({ name: "rotated-" + f.name, bytes });
+      }
+      resultZone.innerHTML = "";
+      if(outputs.length===1){
+        resultCard(resultZone, { stampText:"ROTATED", title:"Set straight.", sub: files[0].name,
+          filename:outputs[0].name, blob:new Blob([outputs[0].bytes],{type:"application/pdf"}) });
+      } else {
+        const zip = new JSZip();
+        outputs.forEach(o=>zip.file(o.name,o.bytes));
+        const blob = await zip.generateAsync({type:"blob"});
+        resultCard(resultZone, { stampText:"ROTATED", title:"Every file, set straight.", sub: outputs.length + " files, zipped",
+          filename:"hate-pdf-rotated.zip", blob });
+      }
+    }catch(e){ console.error(e); showError(panel, "Something jammed while rotating. Try again."); }
+    resetBtn(btn);
+  });
+}
+
+/* ============================================================
+   TOOL: IMAGES -> PDF
+   ============================================================ */
+function renderImg2Pdf(root){
+  const dz = makeDropzone(root, { multiple:true, accept:"image/*", label:"Drop images here, or click to browse", sub:"JPG, PNG, WEBP — order is up to you" });
+  const panel = document.createElement("div"); panel.className="panel"; panel.hidden=true; root.appendChild(panel);
+  const grid = document.createElement("div"); grid.className="thumb-grid"; panel.appendChild(grid);
+
+  const controls = document.createElement("div"); controls.className="controls-bar"; panel.appendChild(controls);
+  const sizeField = document.createElement("div"); sizeField.className="field";
+  sizeField.innerHTML = `<label>Page size</label><select id="sizeSel"><option value="a4">A4</option><option value="letter">Letter</option><option value="fit">Fit image</option></select>`;
+  controls.appendChild(sizeField);
+  const marginField = document.createElement("div"); marginField.className="field";
+  marginField.innerHTML = `<label>Margin</label><select id="marginSel"><option value="0">None</option><option value="24" selected>Small</option><option value="48">Large</option></select>`;
+  controls.appendChild(marginField);
+
+  const btn = makeProcessButton(panel, "BIND & STAMP IT", "builds one PDF from your images, in order");
+  const resultZone = document.createElement("div"); panel.appendChild(resultZone);
+
+  let images = []; // { file, url }
+
+  dz.onFilesAdded(files=>{
+    files.filter(f=>f.type.startsWith("image/")).forEach(f=>{
+      images.push({ file:f, url: URL.createObjectURL(f) });
+    });
+    panel.hidden = images.length===0;
+    renderGrid();
+  });
+
+  function renderGrid(){
+    grid.innerHTML="";
+    images.forEach((im,i)=>{
+      const card = document.createElement("div"); card.className="thumb-card";
+      card.innerHTML = `<img src="${im.url}" alt="">
+        <div class="thumb-label">${im.file.name}</div>
+        <div class="thumb-actions">
+          <button data-act="left" ${i===0?"disabled":""}>&larr;</button>
+          <button data-act="remove">&times;</button>
+          <button data-act="right" ${i===images.length-1?"disabled":""}>&rarr;</button>
+        </div>`;
+      card.querySelector('[data-act="left"]').addEventListener("click", ()=>{ [images[i-1],images[i]]=[images[i],images[i-1]]; renderGrid(); });
+      card.querySelector('[data-act="right"]').addEventListener("click", ()=>{ [images[i+1],images[i]]=[images[i],images[i+1]]; renderGrid(); });
+      card.querySelector('[data-act="remove"]').addEventListener("click", ()=>{ images.splice(i,1); renderGrid(); panel.hidden = images.length===0; });
+      grid.appendChild(card);
+    });
+  }
+
+  async function fileToEmbeddable(doc, file){
+    const buf = await readFileAsArrayBuffer(file);
+    if(file.type === "image/png") return await doc.embedPng(buf);
+    if(file.type === "image/jpeg" || file.type === "image/jpg") return await doc.embedJpg(buf);
+    // convert anything else (webp, gif, etc.) via canvas -> jpeg
+    const img = await new Promise((res,rej)=>{
+      const el = new Image();
+      el.onload = ()=>res(el); el.onerror = rej;
+      el.src = URL.createObjectURL(file);
+    });
+    const canvas = document.createElement("canvas");
+    canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+    canvas.getContext("2d").drawImage(img,0,0);
+    const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
+    return await doc.embedJpg(dataURLToUint8Array(dataUrl));
+  }
+
+  btn.addEventListener("click", async ()=>{
+    clearError(panel);
+    if(images.length===0) return;
+    setBtnLoading(btn, "BINDING\u2026");
+    try{
+      const doc = await PDFDocument.create();
+      const sizeOpt = document.getElementById("sizeSel").value;
+      const margin = parseInt(document.getElementById("marginSel").value,10);
+      for(const im of images){
+        const embedded = await fileToEmbeddable(doc, im.file);
+        const { width, height } = embedded;
+        let pw, ph;
+        if(sizeOpt==="fit"){ pw = width + margin*2; ph = height + margin*2; }
+        else { [pw,ph] = PAGE_SIZES[sizeOpt]; }
+        const page = doc.addPage([pw,ph]);
+        const maxW = pw - margin*2, maxH = ph - margin*2;
+        const scale = Math.min(maxW/width, maxH/height);
+        const w = width*scale, h = height*scale;
+        page.drawImage(embedded, { x:(pw-w)/2, y:(ph-h)/2, width:w, height:h });
+      }
+      const bytes = await doc.save();
+      resultZone.innerHTML = "";
+      resultCard(resultZone, { stampText:"FILED", title:"Your images are now a PDF.", sub: images.length + " images bound",
+        filename:"hated-into-a-pdf.pdf", blob:new Blob([bytes],{type:"application/pdf"}) });
+    }catch(e){ console.error(e); showError(panel, "Something jammed while binding. Try again."); }
+    resetBtn(btn);
+  });
+}
+
+/* ============================================================
+   TOOL: PDF -> IMAGES
+   ============================================================ */
+function renderPdf2Img(root){
+  const dz = makeDropzone(root, { multiple:false, accept:"application/pdf", label:"Drop one PDF here, or click to browse", sub:"every page becomes its own image" });
+  const panel = document.createElement("div"); panel.className="panel"; panel.hidden=true; root.appendChild(panel);
+  const info = document.createElement("p"); info.className="hint"; panel.appendChild(info);
+
+  const controls = document.createElement("div"); controls.className="controls-bar"; panel.appendChild(controls);
+  const fmtField = document.createElement("div"); fmtField.className="field";
+  fmtField.innerHTML = `<label>Format</label><select id="fmtSel"><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option></select>`;
+  controls.appendChild(fmtField);
+  const resField = document.createElement("div"); resField.className="field";
+  resField.innerHTML = `<label>Resolution</label><select id="resSel"><option value="1">Standard</option><option value="2" selected>High (2x)</option><option value="3">Very high (3x)</option></select>`;
+  controls.appendChild(resField);
+
+  const btn = makeProcessButton(panel, "EXPORT & STAMP IT", "renders every page to an image");
+  const resultZone = document.createElement("div"); panel.appendChild(resultZone);
+
+  let srcBytes=null, srcName="document.pdf", pdfjsDoc=null;
+
+  dz.onFilesAdded(async files=>{
+    const f = files[0]; if(!f) return;
+    clearError(root);
+    const buf = await readFileAsArrayBuffer(f);
+    srcBytes = new Uint8Array(buf); srcName = f.name;
+    try{
+      pdfjsDoc = await loadPdfJs(buf);
+      info.textContent = f.name + " — " + pdfjsDoc.numPages + " page" + (pdfjsDoc.numPages===1?"":"s") + " loaded.";
+      panel.hidden = false;
+    }catch(e){ showError(root, "Couldn't read " + f.name + " — is it a valid PDF?"); }
+  });
+
+  btn.addEventListener("click", async ()=>{
+    clearError(panel);
+    if(!pdfjsDoc) return;
+    setBtnLoading(btn, "RENDERING\u2026");
+    try{
+      const fmt = document.getElementById("fmtSel").value;
+      const scale = parseFloat(document.getElementById("resSel").value);
+      const ext = fmt==="image/png" ? "png" : "jpg";
+      const blobs = [];
+      for(let p=1;p<=pdfjsDoc.numPages;p++){
+        const canvas = await renderThumbDataUrl(pdfjsDoc, p, scale);
+        const blob = await canvasToBlob(canvas, fmt, fmt==="image/jpeg" ? 0.9 : undefined);
+        blobs.push({ name:`page-${p}.${ext}`, blob });
+      }
+      resultZone.innerHTML = "";
+      if(blobs.length===1){
+        resultCard(resultZone, { stampText:"EXPOSED", title:"One page, exposed.", sub: blobs[0].name,
+          filename:blobs[0].name, blob:blobs[0].blob });
+      } else {
+        const zip = new JSZip();
+        for(const b of blobs) zip.file(b.name, b.blob);
+        const zipped = await zip.generateAsync({type:"blob"});
+        resultCard(resultZone, { stampText:"EXPOSED", title:"Every page, exposed.", sub: blobs.length + " images, zipped",
+          filename:"exposed-" + srcName.replace(/\.pdf$/i,"") + ".zip", blob:zipped });
+      }
+    }catch(e){ console.error(e); showError(panel, "Something jammed while exporting. Try again."); }
+    resetBtn(btn);
+  });
+}
+
+/* ============================================================
+   TOOL: WATERMARK
+   ============================================================ */
+function renderWatermark(root){
+  const dz = makeDropzone(root, { multiple:true, accept:"application/pdf", label:"Drop PDFs here, or click to browse", sub:"one or many — the same stamp goes on every page" });
+  const panel = document.createElement("div"); panel.className="panel"; panel.hidden=true; root.appendChild(panel);
+  const chips = document.createElement("div"); panel.appendChild(chips);
+
+  const controls = document.createElement("div"); controls.className="controls-bar"; panel.appendChild(controls);
+  controls.innerHTML = `
+    <div class="field"><label>Stamp text</label><input type="text" id="wmText" value="HATED" maxlength="40"></div>
+    <div class="field"><label>Color</label><input type="color" id="wmColor" value="#a6291d"></div>
+    <div class="field"><label>Opacity</label><input type="range" id="wmOpacity" min="10" max="90" value="35"></div>
+    <div class="field"><label>Rotation</label><input type="range" id="wmRotate" min="0" max="90" value="45"></div>
+    <div class="field"><label>Size</label><input type="range" id="wmSize" min="20" max="120" value="60"></div>
+  `;
+
+  const btn = makeProcessButton(panel, "STAMP & STAMP IT", "applies the watermark to every page of every file");
+  const resultZone = document.createElement("div"); panel.appendChild(resultZone);
+
+  let files = [];
+  dz.onFilesAdded(async fs=>{
+    for(const f of fs){
+      const buf = await readFileAsArrayBuffer(f);
+      files.push({ name:f.name, bytes:new Uint8Array(buf) });
+    }
+    renderChips(); panel.hidden = files.length===0;
+  });
+  function renderChips(){
+    chips.innerHTML="";
+    files.forEach((f,i)=>{
+      const c = document.createElement("span"); c.className="file-chip";
+      c.innerHTML = `<span>${f.name}</span><button data-i="${i}">&times;</button>`;
+      c.querySelector("button").addEventListener("click",()=>{ files.splice(i,1); renderChips(); panel.hidden=files.length===0; });
+      chips.appendChild(c);
+    });
+  }
+
+  function hexToRgb01(hex){
+    const n = parseInt(hex.slice(1),16);
+    return { r:((n>>16)&255)/255, g:((n>>8)&255)/255, b:(n&255)/255 };
+  }
+
+  btn.addEventListener("click", async ()=>{
+    clearError(panel);
+    if(files.length===0) return;
+    setBtnLoading(btn, "STAMPING\u2026");
+    try{
+      const text = document.getElementById("wmText").value || "HATED";
+      const color = hexToRgb01(document.getElementById("wmColor").value);
+      const opacity = parseInt(document.getElementById("wmOpacity").value,10)/100;
+      const angle = parseInt(document.getElementById("wmRotate").value,10);
+      const size = parseInt(document.getElementById("wmSize").value,10);
+
+      const outputs = [];
+      for(const f of files){
+        const doc = await PDFDocument.load(f.bytes);
+        const font = await doc.embedFont(StandardFonts.HelveticaBold);
+        for(const page of doc.getPages()){
+          const { width, height } = page.getSize();
+          const textWidth = font.widthOfTextAtSize(text, size);
+          page.drawText(text, {
+            x: width/2 - textWidth/2,
+            y: height/2,
+            size, font,
+            color: rgb(color.r,color.g,color.b),
+            opacity,
+            rotate: degrees(angle)
+          });
+        }
+        const bytes = await doc.save();
+        outputs.push({ name: "stamped-" + f.name, bytes });
+      }
+      resultZone.innerHTML = "";
+      if(outputs.length===1){
+        resultCard(resultZone, { stampText:"STAMPED", title:"Consider it marked.", sub: files[0].name,
+          filename:outputs[0].name, blob:new Blob([outputs[0].bytes],{type:"application/pdf"}) });
+      } else {
+        const zip = new JSZip();
+        outputs.forEach(o=>zip.file(o.name,o.bytes));
+        const blob = await zip.generateAsync({type:"blob"});
+        resultCard(resultZone, { stampText:"STAMPED", title:"Every file, marked.", sub: outputs.length + " files, zipped",
+          filename:"hate-pdf-stamped.zip", blob });
+      }
+    }catch(e){ console.error(e); showError(panel, "Something jammed while stamping. Try again."); }
+    resetBtn(btn);
+  });
+}
+
+/* ============================================================
+   TOOL: PAGE NUMBERS
+   ============================================================ */
+function renderPageNum(root){
+  const dz = makeDropzone(root, { multiple:true, accept:"application/pdf", label:"Drop PDFs here, or click to browse", sub:"numbering restarts at your chosen start for each file" });
+  const panel = document.createElement("div"); panel.className="panel"; panel.hidden=true; root.appendChild(panel);
+  const chips = document.createElement("div"); panel.appendChild(chips);
+
+  const controls = document.createElement("div"); controls.className="controls-bar"; panel.appendChild(controls);
+  controls.innerHTML = `
+    <div class="field"><label>Position</label>
+      <select id="posSel">
+        <option value="bc" selected>Bottom center</option>
+        <option value="br">Bottom right</option>
+        <option value="bl">Bottom left</option>
+        <option value="tc">Top center</option>
+        <option value="tr">Top right</option>
+        <option value="tl">Top left</option>
+      </select>
+    </div>
+    <div class="field"><label>Format</label>
+      <select id="fmtNumSel">
+        <option value="n">1, 2, 3\u2026</option>
+        <option value="page-n">Page 1, Page 2\u2026</option>
+        <option value="n-of-total">1 of N, 2 of N\u2026</option>
+      </select>
+    </div>
+    <div class="field"><label>Start at</label><input type="number" id="startNum" value="1" min="1"></div>
+    <div class="field"><label>Font size</label><input type="range" id="fsRange" min="8" max="24" value="11"></div>
+  `;
+
+  const btn = makeProcessButton(panel, "NUMBER & STAMP IT", "adds page numbers to every file");
+  const resultZone = document.createElement("div"); panel.appendChild(resultZone);
+
+  let files = [];
+  dz.onFilesAdded(async fs=>{
+    for(const f of fs){
+      const buf = await readFileAsArrayBuffer(f);
+      files.push({ name:f.name, bytes:new Uint8Array(buf) });
+    }
+    renderChips(); panel.hidden = files.length===0;
+  });
+  function renderChips(){
+    chips.innerHTML="";
+    files.forEach((f,i)=>{
+      const c = document.createElement("span"); c.className="file-chip";
+      c.innerHTML = `<span>${f.name}</span><button data-i="${i}">&times;</button>`;
+      c.querySelector("button").addEventListener("click",()=>{ files.splice(i,1); renderChips(); panel.hidden=files.length===0; });
+      chips.appendChild(c);
+    });
+  }
+
+  btn.addEventListener("click", async ()=>{
+    clearError(panel);
+    if(files.length===0) return;
+    setBtnLoading(btn, "NUMBERING\u2026");
+    try{
+      const pos = document.getElementById("posSel").value;
+      const fmt = document.getElementById("fmtNumSel").value;
+      const start = Math.max(1, parseInt(document.getElementById("startNum").value,10) || 1);
+      const size = parseInt(document.getElementById("fsRange").value,10);
+      const margin = 28;
+
+      const outputs = [];
+      for(const f of files){
+        const doc = await PDFDocument.load(f.bytes);
+        const font = await doc.embedFont(StandardFonts.Courier);
+        const pages = doc.getPages();
+        const total = pages.length;
+        pages.forEach((page, idx)=>{
+          const n = start + idx;
+          let label = String(n);
+          if(fmt==="page-n") label = "Page " + n;
+          if(fmt==="n-of-total") label = n + " of " + (start + total - 1);
+          const { width, height } = page.getSize();
+          const tw = font.widthOfTextAtSize(label, size);
+          let x, y;
+          if(pos.includes("l")) x = margin;
+          else if(pos.includes("r")) x = width - margin - tw;
+          else x = width/2 - tw/2;
+          y = pos.startsWith("t") ? height - margin : margin - size*0.3;
+          page.drawText(label, { x, y, size, font, color: rgb(0.12,0.1,0.08) });
+        });
+        const bytes = await doc.save();
+        outputs.push({ name: "numbered-" + f.name, bytes });
+      }
+      resultZone.innerHTML = "";
+      if(outputs.length===1){
+        resultCard(resultZone, { stampText:"NUMBERED", title:"Every page accounted for.", sub: files[0].name,
+          filename:outputs[0].name, blob:new Blob([outputs[0].bytes],{type:"application/pdf"}) });
+      } else {
+        const zip = new JSZip();
+        outputs.forEach(o=>zip.file(o.name,o.bytes));
+        const blob = await zip.generateAsync({type:"blob"});
+        resultCard(resultZone, { stampText:"NUMBERED", title:"Every file, numbered.", sub: outputs.length + " files, zipped",
+          filename:"hate-pdf-numbered.zip", blob });
+      }
+    }catch(e){ console.error(e); showError(panel, "Something jammed while numbering. Try again."); }
+    resetBtn(btn);
+  });
+}
+
+/* ============================================================
+   TOOL: COMPRESS
+   ============================================================ */
+function renderCompress(root){
+  const dz = makeDropzone(root, { multiple:true, accept:"application/pdf", label:"Drop PDFs here, or click to browse", sub:"pages are rasterized and repacked at your chosen quality" });
+  const panel = document.createElement("div"); panel.className="panel"; panel.hidden=true; root.appendChild(panel);
+  const chips = document.createElement("div"); panel.appendChild(chips);
+  const note = document.createElement("p"); note.className="hint";
+  note.textContent = "Heads up: this rewrites each page as an image, so text stops being selectable. Great for shrinking scans and image-heavy files; not ideal for text-heavy documents you still need to search.";
+  panel.appendChild(note);
+
+  const controls = document.createElement("div"); controls.className="controls-bar"; panel.appendChild(controls);
+  const field = document.createElement("div"); field.className="field";
+  field.innerHTML = `<label>Quality</label>`;
+  const seg = document.createElement("div"); seg.className="seg";
+  seg.innerHTML = `<button data-q="low">Low</button><button data-q="med" class="active">Medium</button><button data-q="high">High</button>`;
+  field.appendChild(seg); controls.appendChild(field);
+  let quality = "med";
+  seg.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+    seg.querySelectorAll("button").forEach(x=>x.classList.remove("active")); b.classList.add("active");
+    quality = b.dataset.q;
+  }));
+  const QUALITY = { low:{scale:0.9, jpeg:0.45}, med:{scale:1.3, jpeg:0.65}, high:{scale:1.8, jpeg:0.8} };
+
+  const btn = makeProcessButton(panel, "SHRINK & STAMP IT", "rebuilds each file at a smaller size");
+  const resultZone = document.createElement("div"); panel.appendChild(resultZone);
+
+  let files = [];
+  dz.onFilesAdded(async fs=>{
+    for(const f of fs){
+      const buf = await readFileAsArrayBuffer(f);
+      files.push({ name:f.name, bytes:new Uint8Array(buf) });
+    }
+    renderChips(); panel.hidden = files.length===0;
+  });
+  function renderChips(){
+    chips.innerHTML="";
+    files.forEach((f,i)=>{
+      const c = document.createElement("span"); c.className="file-chip";
+      c.innerHTML = `<span>${f.name} \u00b7 ${formatBytes(f.bytes.length)}</span><button data-i="${i}">&times;</button>`;
+      c.querySelector("button").addEventListener("click",()=>{ files.splice(i,1); renderChips(); panel.hidden=files.length===0; });
+      chips.appendChild(c);
+    });
+  }
+
+  btn.addEventListener("click", async ()=>{
+    clearError(panel);
+    if(files.length===0) return;
+    setBtnLoading(btn, "SHRINKING\u2026");
+    try{
+      const q = QUALITY[quality];
+      const outputs = [];
+      let totalBefore = 0, totalAfter = 0;
+      for(const f of files){
+        totalBefore += f.bytes.length;
+        const srcDoc = await PDFDocument.load(f.bytes);
+        const pdfjsDoc = await loadPdfJs(f.bytes);
+        const out = await PDFDocument.create();
+        for(let p=1;p<=pdfjsDoc.numPages;p++){
+          const originalSize = srcDoc.getPage(p-1).getSize();
+          const canvas = await renderThumbDataUrl(pdfjsDoc, p, q.scale);
+          const blob = await canvasToBlob(canvas, "image/jpeg", q.jpeg);
+          const imgBuf = new Uint8Array(await blob.arrayBuffer());
+          const embedded = await out.embedJpg(imgBuf);
+          const page = out.addPage([originalSize.width, originalSize.height]);
+          page.drawImage(embedded, { x:0, y:0, width:originalSize.width, height:originalSize.height });
+        }
+        const bytes = await out.save();
+        totalAfter += bytes.length;
+        outputs.push({ name: "shrunk-" + f.name, bytes, before:f.bytes.length, after:bytes.length });
+      }
+      resultZone.innerHTML = "";
+      const pct = totalBefore>0 ? Math.round((1 - totalAfter/totalBefore)*100) : 0;
+      const sub = formatBytes(totalBefore) + " \u2192 " + formatBytes(totalAfter) + (pct>0 ? "  (\u2212" + pct + "%)" : "  (already lean)");
+      if(outputs.length===1){
+        resultCard(resultZone, { stampText:"SHRUNK", title:"The file has been put on a diet.", sub,
+          filename:outputs[0].name, blob:new Blob([outputs[0].bytes],{type:"application/pdf"}) });
+      } else {
+        const zip = new JSZip();
+        outputs.forEach(o=>zip.file(o.name,o.bytes));
+        const blob = await zip.generateAsync({type:"blob"});
+        resultCard(resultZone, { stampText:"SHRUNK", title:"Every file, put on a diet.", sub,
+          filename:"hate-pdf-shrunk.zip", blob });
+      }
+    }catch(e){ console.error(e); showError(panel, "Something jammed while shrinking. Try again."); }
+    resetBtn(btn);
+  });
+}
+
+/* ============================================================ */
+const RENDERERS = {
+  merge: renderMerge,
+  organize: renderOrganize,
+  split: renderSplit,
+  rotate: renderRotate,
+  img2pdf: renderImg2Pdf,
+  pdf2img: renderPdf2Img,
+  watermark: renderWatermark,
+  pagenum: renderPageNum,
+  compress: renderCompress
+};
+</script>
+</body>
+</html>
